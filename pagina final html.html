@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hongos Medicinales - Naturaleza & Sabiduría Ancestral</title>
+
+<!-- Fuentes -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+  
+  /* Reset */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f5f7f4;
+    color: #333;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(16,87,28,0.7), rgba(41,15,61,0.7));
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg,#e3f7c2,#fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    color: #f0f0f0;
+  }
+  .hero .btn {
+    background: #6b8a3d;
+    color: #fff;
+    padding: 14px 32px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .hero .btn:hover {
+    background: #597c3f;
+    transform: scale(1.05);
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    background-color: #4b6532;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 20px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo img {
+    height: 50px;
+    width: auto;
+  }
+  .logo span {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: #e3f0d6;
+    padding: 18px 20px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  .nav-links a:hover { background-color: #7aa45a; color: #f2f8e9; }
+
+  /* ===== SECTIONS ===== */
+  main { max-width: 1100px; margin: 0 auto 80px; padding: 0 20px; }
+  section { margin-bottom: 100px; padding-top: 40px; }
+  section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; color: #3a5126;
+    border-bottom: 4px solid #3a5126;
+    padding-bottom: 10px; margin: 25px 0 40px;
+    text-align: center;
+  }
+  .section-text { margin: 25px 0; font-size: 1.15rem; text-align: justify; }
+
+  /* ===== CARRUSEL PRINCIPAL ===== */
+  .carousel {
+    position: relative;
+    max-width: 960px;
+    margin: 30px auto;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  }
+  .carousel-images {
+    display: flex;
+    transition: transform 0.7s ease-in-out;
+    width: 100%;
+  }
+  .carousel-images img {
+    width: 100%;
+    flex-shrink: 0;
+    height: 360px;
+    object-fit: cover;
+  }
+  .carousel-buttons {
+    position: absolute;
+    top: 50%; width: 100%;
+    display: flex; justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 20px;
+  }
+  .carousel-buttons button {
+    background-color: rgba(255,255,255,0.85);
+    border: none; padding: 10px 16px;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: 700;
+    color: #3a5126;
+    cursor: pointer;
+  }
+  .carousel-indicators {
+    position: absolute;
+    bottom: 10px; width: 100%;
+    display: flex; justify-content: center;
+    gap: 8px;
+  }
+  .carousel-indicators button {
+    width: 12px; height: 12px; border-radius: 50%;
+    border: none; background-color: rgba(255,255,255,0.7);
+    cursor: pointer;
+  }
+  .carousel-indicators button.active { background-color: #3a5126; }
+
+  /* ===== DOS CARRUSELES LATERALES ===== */
+  .contenedor-carruseles {
+    width: 95%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 10px;
+    border: 2px solid #e2dcdc;
+    border-radius: 15px;
+    background: #f9f9f9;
+  }
+  .carrusel {
+    flex: 1;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.15);
+  }
+  .carrusel img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    scroll-snap-align: center;
+    
+  }
+
+  /* ===== FORMULARIOS ===== */
+  .formulario {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    max-width: 600px;
+    margin: 40px auto;
+  }
+  .formulario h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #3a5126;
+  }
+  .formulario label { display: block; margin-top: 10px; font-weight: bold; }
+  .formulario input, .formulario select {
+    width: 100%; padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #cddfc9;
+    border-radius: 10px;
+  }
+  .formulario button {
+    background-color: #6b8a3d;
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+  }
+  .formulario button:hover { background-color: #597c3f; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background-color: #10571c;
+    color: #fff;
+    text-align: center; padding: 30px;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+
+<body>
+
+
+  <!-- Script de carruseles -->
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const carousels = document.querySelectorAll(".carousel");
+
+    carousels.forEach(carousel => {
+      const imagesContainer = carousel.querySelector(".carousel-images");
+      const images = carousel.querySelectorAll(".carousel-images img");
+      const prevBtn = carousel.querySelector(".prev");
+      const nextBtn = carousel.querySelector(".next");
+      const indicatorsContainer = carousel.querySelector(".carousel-indicators");
+
+      let index = 0;
+      const total = images.length;
+
+      // Crear indicadores
+      images.forEach((_, i) => {
+        const btn = document.createElement("button");
+        if (i === 0) btn.classList.add("active");
+        indicatorsContainer.appendChild(btn);
+
+        btn.addEventListener("click", () => {
+          index = i;
+          updateCarousel();
+          resetInterval();
+        });
+      });
+
+      const indicators = indicatorsContainer.querySelectorAll("button");
+
+      function updateCarousel() {
+        imagesContainer.style.transform = `translateX(-${index * 100}%)`;
+        indicators.forEach((btn, i) => {
+          btn.classList.toggle("active", i === index);
+        });
+      }
+
+      function showNext() {
+        index = (index + 1) % total;
+        updateCarousel();
+      }
+
+      function showPrev() {
+        index = (index - 1 + total) % total;
+        updateCarousel();
+      }
+
+      nextBtn.addEventListener("click", () => {
+        showNext();
+        resetInterval();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        showPrev();
+        resetInterval();
+      });
+
+      // Auto play
+      let interval = setInterval(showNext, 4000);
+
+      function resetInterval() {
+        clearInterval(interval);
+        interval = setInterval(showNext, 4000);
+      }
+    });
+  });
+  </script>
+</body>
+</html>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Ecoturismo & Hongos Medicinales</h1>
+    <p>
+      Conecta con la naturaleza, la sabiduría ancestral, las medicinas sagradas, el tarot y la astrología.
+    </p>
+    <a href="#hongos" class="btn">Explora más</a>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <img src="imagenes/logo.png" alt="Logo">
+    <span>Hongos & Naturaleza</span>
+  </div>
+  <div class="nav-links">
+    <a href="#hongos">Hongos Medicinales</a>
+    <a href="#ecoturismo">Ecoturismo</a>
+    <a href="#tarot-astrologia">Tarot & Astrología</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <!-- Hongos -->
+  <section id="hongos">
+    <h2>Hongos Medicinales</h2>
+    <div class="carousel" data-carousel="hongos1">
+      <div class="carousel-images">
+        <img src="imagenes/hILIBILLI.jpg" alt="Hongos medicinales en bosque">
+        <img src="imagenes/HONGOS 3.jpg" alt="Setas de colores naturales">
+        <img src="imagenes/Hongos orellana.jpg" alt="Cultivo casero de hongos">
+        <img src="imagenes/medicinal 2.jpg" alt="Cultivo casero de hongos">
+      </div>
+      <div class="carousel-buttons">
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+      </div>
+      <div class="carousel-indicators"></div>
+    </div>
+
+    <div class="section-text">
+      <p>Los hongos medicinales han sido utilizados por diferentes
+         culturas desde hace miles de años como poderosos aliados de la 
+         salud y la longevidad. Más que simples alimentos, son verdaderos 
+         tesoros de la naturaleza que combinan tradición ancestral con respaldo 
+         científico actual.</p>
+      <p>Gracias a sus propiedades únicas, apoyan el fortalecimiento del sistema inmunológico, aumentan la energía vital, equilibran el organismo y promueven el bienestar integral. Hoy en día, la ciencia confirma lo que las culturas milenarias ya sabían: los hongos medicinales son una fuente natural de vitalidad y prevención que conecta el pasado con el presente.</p>
+      <br> <center> <h1>Las principales cepas que cultivamos son</h1> </center><br> 
+      <center><li>Psilocibe cubensis</li>
+      <li>Melena de león</li>
+      <li>Orellana</li></center>
+    </div>
+
+    <div class="contenedor-carruseles">
+      <div class="carrusel">
+        <img src="imagenes/Melena-de-Leon-e1741715292609-1024x850.png" alt="Imagen 1">
+        <img src="imagenes/cultivos de melena.jpg" alt="Imagen 2">
+        <img src="imagenes/Melena de leon 2.jpg" alt="Imagen 3">
+      </div>
+      <div class="carrusel">
+        <img src="imagenes/orellana 3.jpg" alt="Imagen A">
+        <img src="imagenes/orellana 4.jpg" alt="Imagen B">
+        <img src="imagenes/orellanas cultivo.jpg" alt="Imagen C">
+      </div>
+    </div>
+
+    <div class="section-text">
+      <p>✨ Aquí en nuestra tienda encontrarás una cuidada selección de productos y experiencias a base de hongos medicinales y funcionales:</p>
+      <p>🍄 Microdosis de hongos – Presentaciones prácticas y seguras.</p>
+      <p>🍫 Comestibles con hongos – Chocolates, galletas y snacks.</p>
+      <p>🌿 Hongos secos – Perfectos para tés, infusiones o recetas.</p>
+      <p>💊 Extractos y cápsulas – Fáciles de consumir y precisos en dosis.</p>
+      <p>☕ Polvos e infusiones – Para café, batidos y preparaciones diarias.</p>
+      <p>🎓 Talleres para aprender a cultivar hongos – Técnicas prácticas y sostenibles.</p>
+    </div>
+
+    <!-- Formulario catálogo -->
+    <div class="formulario">
+      <h3>Solicita nuestro catálogo de productos</h3>
+      <form>
+        <label for="nombre-hongos">Nombre completo</label>
+        <input type="text" id="nombre-hongos" required>
+        <label for="email-hongos">Correo electrónico</label>
+        <input type="email" id="email-hongos" required>
+        <label for="telefono-hongos">Teléfono</label>
+        <input type="tel" id="telefono-hongos" required>
+        <button type="submit">Recibir catálogo</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Ecoturismo -->
+  <section id="ecoturismo">
+    <h2>Ecoturismo Consciente</h2>
+
+    <!-- Carrusel 1 -->
+    <div class="carousel" data-carousel="eco1">
+      <div class="carousel-images">
+        <img src="imagenes/Top-Mejores-trekking-Colombia.jpg" alt="Ruta de hongos">
+        <img src="imagenes/sendero 2.jpg" alt="Bosque sagrado">
+        
+      </div>
+      <div class="carousel-buttons">
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+      </div>
+      <div class="carousel-indicators"></div>
+    </div>
+    <div class="section-text">
+      <p> <center>✨ Explora senderos ancestrales ✨</center>
+
+Embárcate en una experiencia única recorriendo antiguos senderos rodeados de naturaleza pura. Durante el camino tendrás la oportunidad de descubrir variedades de hongos medicinales en su hábitat natural, aprender sobre sus propiedades, usos tradicionales y la sabiduría ancestral que los acompaña desde hace miles de años.
+
+En cada recorrido te guiaremos para que puedas conectar con la tierra, reconocer diferentes especies y comprender su papel en el ecosistema. Más que una caminata, es un espacio para vivir la espiritualidad de la naturaleza, despertar los sentidos y profundizar en el equilibrio entre cuerpo, mente y espíritu.
+
+Nuestros senderos son ideales para quienes buscan:
+🌿 Reconexión con la naturaleza.
+🍄 Conocimiento práctico sobre hongos medicinales.
+🧘‍♀️ Una experiencia de bienestar, espiritualidad y aprendizaje.
+
+    <!-- Carrusel 2 -->
+    <div class="carousel" data-carousel="eco2">
+      <div class="carousel-images">
+        <img src="imagenes/rioo lindo.jpg" alt="Río cristalino">
+        <img src="imagenes/rio cristalino.jpg" alt="Agua pura">
+      </div>
+      <div class="carousel-buttons">
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+      </div>
+      <div class="carousel-indicators"></div>
+    </div>
+    <div class="section-text">
+      <p> <center>✨ Baños de agua pura en ríos energéticos ✨</center>
+
+Sumérgete en la frescura de ríos cristalinos que fluyen en medio de la montaña, cargados de energía vital. Estos espacios naturales son considerados fuentes sagradas de renovación, donde el agua pura limpia no solo el cuerpo físico, sino también el espíritu. Cada baño es una experiencia de sanación que te conecta con la fuerza de la naturaleza y te ayuda a soltar tensiones, preocupaciones y bloqueos internos.
+
+Durante el recorrido podrás sentir cómo la energía del agua recorre cada parte de ti, trayendo claridad, vitalidad y equilibrio interior. Es un ritual ancestral que nuestros guías han integrado para que vivas una conexión más profunda con tu ser y con la Madre Tierra.
+
+💫 Recuerda: si deseas ir un paso más allá, puedes complementar esta experiencia con nuestras limpiezas espirituales. A través de ellas, es posible potenciar los efectos de los baños de río, permitiendo liberar cargas emocionales, armonizar la energía personal y abrir espacio para la transformación interior.
+
+Estos recorridos son mucho más que turismo: son una oportunidad para renacer desde adentro, vibrar en sintonía con la naturaleza y regresar a casa con un nuevo estado de paz y plenitud.</p>
+    </div>
+
+    <div class="carousel" data-carousel="eco3">
+  <div class="carousel-images">
+    <img src="imagenes/fauna.jpg" alt="Fauna silvestre">
+    <img src="imagenes/Aviario-Nacional.jpg" alt="Animales en su hábitat">
+  </div>
+  <div class="carousel-buttons">
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+  </div>
+  <div class="carousel-indicators"></div>
+</div>
+
+<div class="section-text">
+  <p>✨ Conecta con la biodiversidad local ✨</p>
+
+  <p>
+    Adéntrate en la magia de la naturaleza y descubre la increíble biodiversidad que habita en nuestros paisajes. 
+    Durante los recorridos podrás observar una gran variedad de aves, desde colibríes que revolotean con gracia 
+    hasta aves rapaces que dominan el cielo; mamíferos que habitan en libertad; y especies únicas que convierten 
+    cada sendero en un verdadero santuario de vida.
+  </p>
+
+  <p>
+    Pero la experiencia no termina ahí. 🌿🍄 Al igual que con la fauna, tendrás la oportunidad de descubrir 
+    el mundo fascinante de los hongos en su hábitat natural. Observarlos crecer en simbiosis con árboles y plantas 
+    te permitirá comprender cómo estos organismos forman parte de la red invisible que sostiene la vida. 
+    Conocerás su importancia ecológica, sus propiedades medicinales y cómo han sido utilizados en rituales 
+    y prácticas ancestrales para la sanación y el equilibrio espiritual.
+  </p>
+
+  <p>
+    Esta vivencia es una invitación a conectar profundamente con la tierra, a reconocer la interdependencia 
+    entre todos los seres vivos y a despertar una mirada más consciente hacia la naturaleza.
+  </p>
+</div>
+
+    <!-- Formulario turismo -->
+    <div class="formulario">
+      <h3>Inscríbete en experiencias de ecoturismo</h3>
+      <form>
+        <label for="nombre-turismo">Nombre completo</label>
+        <input type="text" id="nombre-turismo" required>
+        <label for="email-turismo">Correo electrónico</label>
+        <input type="email" id="email-turismo" required>
+        <label for="actividad">Actividad de interés</label>
+        <select id="actividad" required>
+          <option value="">Selecciona...</option>
+          <option value="ruta">Ruta de hongos</option>
+          <option value="rio">Baño de río</option>
+          <option value="fauna">Avistamiento de fauna</option>
+        </select>
+        <button type="submit">Reservar</button>
+      </form>
+    </div>
+  </section>
+
+ <!-- Tarot & Astrología -->
+<section id="tarot-astrologia">
+  <h2>Tarot & Astrología</h2>
+
+  <!-- Carrusel 1 -->
+  <div class="carousel" data-carousel="esp1">
+    <div class="carousel-images">
+      <img src="imagenes/tarot 2.jpg" alt="Lectura de tarot">
+      <img src="imagenes/taot.jpg" alt="Lectura de cartas">
+     
+    </div>
+    <div class="carousel-buttons">
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <div class="carousel-indicators"></div>
+  </div>
+
+  <div class="section-text">
+    <p>
+      Sumérgete en el misterio del tarot y la astrología, herramientas ancestrales que nos guían en la comprensión de nuestro presente y futuro. 
+      Cada sesión es un espacio de conexión espiritual donde podrás encontrar claridad, orientación y un camino hacia tu propósito.
+    </p>
+  </div>
+</section>
+<footer>
+  <p>&copy; 2025 Hongos Medicinales - Todos los derechos reservados.</p>
+</footer>
